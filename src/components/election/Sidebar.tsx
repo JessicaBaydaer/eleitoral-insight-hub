@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { BarChart3, Check, Copy, ExternalLink, ShieldCheck } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { BarChart3, Check, Copy, MoreVertical, ShieldCheck } from "lucide-react";
 import {
   GOVERNADORES,
   PRESIDENTES,
@@ -10,10 +10,13 @@ import {
 
 const PIX_KEY = "pesquisa@urnaviva.com.br";
 
-const RECOMENDACOES = [
-  { label: "Moda", href: "https://www.amazon.com.br/s?k=moda" },
-  { label: "Acessórios", href: "https://www.amazon.com.br/s?k=acessorios" },
-  { label: "Livros", href: "https://www.amazon.com.br/s?k=livros" },
+const CATEGORIES = [
+  "Moda & Estilo",
+  "Acessórios",
+  "Livros",
+  "E-books",
+  "Cursos",
+  "Bandeiras",
 ];
 
 const field =
@@ -35,6 +38,8 @@ function ageFrom(birth: string) {
 export function Sidebar() {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const [birth, setBirth] = useState("");
   const [sexo, setSexo] = useState<Sexo | "">("");
@@ -49,6 +54,18 @@ export function Sidebar() {
 
   const govList = useMemo(() => (uf ? (GOVERNADORES[uf] ?? []) : []), [uf]);
   const senList = useMemo(() => (uf ? (SENADORES[uf] ?? []) : []), [uf]);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [menuOpen]);
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -72,30 +89,46 @@ export function Sidebar() {
 
   return (
     <aside className="flex w-full shrink-0 flex-col gap-8 border-zinc-200 bg-white px-6 py-7 lg:sticky lg:top-0 lg:h-screen lg:w-80 lg:overflow-y-auto lg:border-r">
-      <header className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-zinc-900">
-          <BarChart3 className="h-4 w-4 text-zinc-50" />
-        </span>
-        <div>
-          <p className="text-sm font-semibold tracking-tight text-zinc-900">Urna Viva</p>
-          <p className="text-[11px] text-zinc-500">Inteligência eleitoral</p>
+      <header className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-zinc-900">
+            <BarChart3 className="h-4 w-4 text-zinc-50" />
+          </span>
+          <div>
+            <p className="text-sm font-semibold tracking-tight text-zinc-900">Urna Viva</p>
+            <p className="text-[11px] text-zinc-500">Inteligência eleitoral</p>
+          </div>
+        </div>
+
+        <div ref={menuRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-haspopup="true"
+            aria-label="Links parceiros"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+          >
+            <MoreVertical className="h-4 w-4" />
+          </button>
+
+          {menuOpen && (
+            <div className="absolute right-0 top-full z-50 mt-1.5 w-44 rounded-md border border-zinc-200 bg-white py-1 shadow-sm">
+              {CATEGORIES.map((label) => (
+                <a
+                  key={label}
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-3 py-2 text-[13px] text-zinc-700 transition-colors hover:bg-zinc-50"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </header>
-
-      <nav className="flex flex-col gap-2">
-        {RECOMENDACOES.map((r) => (
-          <a
-            key={r.label}
-            href={r.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center justify-between text-[13px] text-zinc-600 transition-colors hover:text-zinc-900"
-          >
-            {r.label}
-            <ExternalLink className="h-3.5 w-3.5 text-zinc-300 transition-colors group-hover:text-zinc-500" />
-          </a>
-        ))}
-      </nav>
 
       <div className="border-t border-zinc-200 pt-6">
         {sent ? (
