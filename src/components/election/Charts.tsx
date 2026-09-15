@@ -16,7 +16,7 @@ function Panel({
   children,
 }: {
   title: string;
-  subtitle?: string;
+  subtitle?: string | undefined;
   children: React.ReactNode;
 }) {
   return (
@@ -153,11 +153,11 @@ export function PartyStack() {
               fill={partyColor(p.party)}
               barSize={38}
               radius={
-                i === 0
+                (i === 0
                   ? [4, 0, 0, 4]
                   : i === parties.length - 1
                     ? [0, 4, 4, 0]
-                    : undefined
+                    : [0, 0, 0, 0]) as [number, number, number, number]
               }
             />
           ))}
