@@ -195,8 +195,8 @@ const LAST = [
 ];
 
 function makeName(rnd: () => number) {
-  return `${FIRST[Math.floor(rnd() * FIRST.length)]} ${
-    LAST[Math.floor(rnd() * LAST.length)]
+  return `${FIRST[Math.floor(rnd() * FIRST.length)]!} ${
+    LAST[Math.floor(rnd() * LAST.length)]!
   }`;
 }
 
@@ -204,7 +204,7 @@ function pickParties(rnd: () => number, n: number) {
   const pool = PARTIES.map((p) => p.id);
   const out: string[] = [];
   while (out.length < n && pool.length) {
-    out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+    out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]!);
   }
   return out;
 }
@@ -240,8 +240,8 @@ export function candidatesFor(cargo: Cargo, uf: string | null): Candidate[] {
 const CANDIDATE_INDEX: Record<string, Candidate> = {};
 for (const c of PRESIDENTES) CANDIDATE_INDEX[c.id] = c;
 for (const uf of Object.keys(GOVERNADORES)) {
-  for (const c of GOVERNADORES[uf]) CANDIDATE_INDEX[c.id] = c;
-  for (const c of SENADORES[uf]) CANDIDATE_INDEX[c.id] = c;
+  for (const c of GOVERNADORES[uf]!) CANDIDATE_INDEX[c.id] = c;
+  for (const c of SENADORES[uf]!) CANDIDATE_INDEX[c.id] = c;
 }
 export const candidateById = (id: string): Candidate | undefined =>
   CANDIDATE_INDEX[id];
@@ -288,8 +288,8 @@ const CITY_B = [
 function pointInRing(lon: number, lat: number, ring: number[][]) {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
+    const [xi, yi] = ring[i] as [number, number];
+    const [xj, yj] = ring[j] as [number, number];
     if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi)
       inside = !inside;
   }
@@ -297,7 +297,7 @@ function pointInRing(lon: number, lat: number, ring: number[][]) {
 }
 
 function pointInFeature(lon: number, lat: number, f: GeoFeature) {
-  return f.geometry.coordinates.some((poly) => pointInRing(lon, lat, poly[0]));
+  return f.geometry.coordinates.some((poly) => pointInRing(lon, lat, poly[0]!));
 }
 
 export const CITIES: Record<string, City[]> = {};
@@ -310,7 +310,7 @@ for (const f of geoStates.features) {
     minY = 90,
     maxY = -90;
   for (const poly of f.geometry.coordinates)
-    for (const [x, y] of poly[0]) {
+    for (const [x, y] of poly[0]! as [number, number][]) {
       if (x < minX) minX = x;
       if (x > maxX) maxX = x;
       if (y < minY) minY = y;
@@ -324,8 +324,8 @@ for (const f of geoStates.features) {
     const lat = minY + rnd() * (maxY - minY);
     if (!pointInFeature(lon, lat, f)) continue;
     list.push({
-      name: `${CITY_A[Math.floor(rnd() * CITY_A.length)]} ${
-        CITY_B[Math.floor(rnd() * CITY_B.length)]
+      name: `${CITY_A[Math.floor(rnd() * CITY_A.length)]!} ${
+        CITY_B[Math.floor(rnd() * CITY_B.length)]!
       }`,
       lon,
       lat,
@@ -342,10 +342,10 @@ function weightedPick(rnd: () => number, ids: string[], weights: number[]) {
   const total = weights.reduce((a, b) => a + b, 0);
   let r = rnd() * total;
   for (let i = 0; i < ids.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return ids[i];
+    r -= weights[i]!;
+    if (r <= 0) return ids[i]!;
   }
-  return ids[ids.length - 1];
+  return ids[ids.length - 1]!;
 }
 
 const SAMPLE = 22000;
@@ -362,11 +362,11 @@ function buildVotes(): VoteRecord[] {
 
     // viés estadual por candidato presidencial
     const presBias = PRESIDENTES.map((_, i) => 0.25 + rnd() * (i < 3 ? 2.6 : 1.1));
-    const govList = GOVERNADORES[uf];
+    const govList = GOVERNADORES[uf]!;
     const govBias = govList.map((_, i) => 0.3 + rnd() * (i < 2 ? 2.2 : 1));
-    const senList = SENADORES[uf];
+    const senList = SENADORES[uf]!;
     const senBias = senList.map(() => 0.3 + rnd() * 2);
-    const cities = CITIES[uf];
+    const cities = CITIES[uf]!;
     const cityBias = cities.map(() => Math.floor(rnd() * PRESIDENTES.length));
 
     for (let k = 0; k < n; k++) {
@@ -378,7 +378,7 @@ function buildVotes(): VoteRecord[] {
       const city = Math.floor(rnd() * cities.length);
 
       const presW = PRESIDENTES.map((c, i) => {
-        let w = presBias[i];
+        let w = presBias[i]!;
         // tendência etária
         const young = age < 40;
         if (c.party === "PSOL" || c.party === "PV") w *= young ? 1.9 : 0.55;
@@ -530,9 +530,9 @@ export function winnersByState(f: Omit<Filters, "uf">) {
     const { list, valid } = tally(rows, f.cargo);
     out[uf] = list.length
       ? {
-          party: list[0].candidate.party,
-          name: list[0].candidate.name,
-          pct: valid ? (list[0].votes / valid) * 100 : 0,
+          party: list[0]!.candidate.party,
+          name: list[0]!.candidate.name,
+          pct: valid ? (list[0]!.votes / valid) * 100 : 0,
         }
       : null;
   }
