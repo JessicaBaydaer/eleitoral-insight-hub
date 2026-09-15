@@ -78,7 +78,7 @@ export function BrazilMap() {
       </header>
 
       <div className="relative">
-        <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto max-h-[70vh] w-full">
           {paths.map((p) => {
             const winner = stateWinners[p.uf];
             const active = uf === p.uf;

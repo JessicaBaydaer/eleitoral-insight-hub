@@ -20,7 +20,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white">
+    <section className="min-w-0 rounded-lg border border-zinc-200 bg-white">
       <header className="border-b border-zinc-200 px-5 py-3">
         <h2 className="text-sm font-medium text-zinc-900">{title}</h2>
         {subtitle && <p className="mt-0.5 text-xs text-zinc-500">{subtitle}</p>}
