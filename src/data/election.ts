@@ -48,19 +48,14 @@ export const geoStates = rawGeo as unknown as {
 /* Partidos                                                            */
 /* ------------------------------------------------------------------ */
 
-export const PARTIES: Party[] = [
-  { id: "PL", name: "Partido Liberal", color: "#1e3a8a" },
-  { id: "PT", name: "Partido dos Trabalhadores", color: "#b91c1c" },
-  { id: "NOVO", name: "Partido Novo", color: "#ea580c" },
-  { id: "PV", name: "Partido Verde", color: "#15803d" },
-  { id: "PSD", name: "Social Democrático", color: "#0f766e" },
-  { id: "MDB", name: "Movimento Democrático", color: "#a16207" },
-  { id: "PSOL", name: "Socialismo e Liberdade", color: "#7e22ce" },
-  { id: "UNIAO", name: "União Brasil", color: "#475569" },
-];
+export const PARTIES: Party[] = Object.entries(PARTY_COLORS).map(([id, color]) => ({
+  id,
+  name: id,
+  color,
+}));
 
-export const partyColor = (id: string) =>
-  PARTIES.find((p) => p.id === id)?.color ?? "#71717a";
+export const partyColor = (id: string) => PARTY_COLORS[id] ?? PARTY_COLORS["OUTROS"]!;
+
 
 export const BRANCO_NULO = "__bn__";
 
