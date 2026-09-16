@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BarChart3, Check, Copy, MoreVertical, ShieldCheck } from "lucide-react";
+import { BarChart3, Check, Copy, Menu, ShieldCheck } from "lucide-react";
 import {
   GOVERNADORES,
   PRESIDENTES,
@@ -107,9 +107,10 @@ export function Sidebar() {
             aria-expanded={menuOpen}
             aria-haspopup="true"
             aria-label="Links parceiros"
-            className="flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+            className="flex flex-col items-center justify-center gap-0.5 text-zinc-600 transition-colors hover:text-zinc-900 cursor-pointer"
           >
-            <MoreVertical className="h-4 w-4" />
+            <Menu className="h-4 w-4" />
+            <span className="text-[10px] font-semibold tracking-wider uppercase">Menu</span>
           </button>
 
           {menuOpen && (
