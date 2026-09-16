@@ -48,19 +48,14 @@ export const geoStates = rawGeo as unknown as {
 /* Partidos                                                            */
 /* ------------------------------------------------------------------ */
 
-export const PARTIES: Party[] = [
-  { id: "PL", name: "Partido Liberal", color: "#1e3a8a" },
-  { id: "PT", name: "Partido dos Trabalhadores", color: "#b91c1c" },
-  { id: "NOVO", name: "Partido Novo", color: "#ea580c" },
-  { id: "PV", name: "Partido Verde", color: "#15803d" },
-  { id: "PSD", name: "Social Democrático", color: "#0f766e" },
-  { id: "MDB", name: "Movimento Democrático", color: "#a16207" },
-  { id: "PSOL", name: "Socialismo e Liberdade", color: "#7e22ce" },
-  { id: "UNIAO", name: "União Brasil", color: "#475569" },
-];
+export const PARTIES: Party[] = Object.entries(PARTY_COLORS).map(([id, color]) => ({
+  id,
+  name: id,
+  color,
+}));
 
-export const partyColor = (id: string) =>
-  PARTIES.find((p) => p.id === id)?.color ?? "#71717a";
+export const partyColor = (id: string) => PARTY_COLORS[id] ?? PARTY_COLORS["OUTROS"]!;
+
 
 export const BRANCO_NULO = "__bn__";
 
@@ -137,97 +132,34 @@ function mulberry32(seed: number) {
 /* Candidatos                                                          */
 /* ------------------------------------------------------------------ */
 
-export const PRESIDENTES: Candidate[] = [
-  { id: "P1", name: "Ricardo Bonfim", party: "PL" },
-  { id: "P2", name: "Helena Vasques", party: "PT" },
-  { id: "P3", name: "Tiago Andrade", party: "NOVO" },
-  { id: "P4", name: "Marina Coelho", party: "PV" },
-  { id: "P5", name: "Laura Menezes", party: "PSD" },
-  { id: "P6", name: "Otávio Ribeiro", party: "MDB" },
-  { id: "P7", name: "Célia Farias", party: "PSOL" },
-  { id: "P8", name: "Bruno Tavares", party: "UNIAO" },
-];
+const toCandidate = (
+  prefix: string,
+  c: RawCandidate,
+  uf?: string,
+): Candidate => ({
+  id: `${prefix}-${c.numero}`,
+  name: candidateLabel(c),
+  numero: c.numero,
+  party: c.party,
+  ...(uf ? { uf } : {}),
+});
 
-const FIRST = [
-  "Adriana",
-  "Beatriz",
-  "Caio",
-  "Daniel",
-  "Eduarda",
-  "Fábio",
-  "Gustavo",
-  "Heloísa",
-  "Ivan",
-  "Joana",
-  "Kléber",
-  "Letícia",
-  "Marcelo",
-  "Nádia",
-  "Otávio",
-  "Patrícia",
-  "Rafael",
-  "Sônia",
-  "Tadeu",
-  "Vera",
-];
-
-const LAST = [
-  "Almeida",
-  "Barreto",
-  "Carvalho",
-  "Duarte",
-  "Esteves",
-  "Fontoura",
-  "Guimarães",
-  "Horta",
-  "Iglesias",
-  "Junqueira",
-  "Lacerda",
-  "Macedo",
-  "Nogueira",
-  "Peixoto",
-  "Queiroz",
-  "Rezende",
-  "Siqueira",
-  "Teixeira",
-  "Vasconcelos",
-  "Xavier",
-];
-
-function makeName(rnd: () => number) {
-  return `${FIRST[Math.floor(rnd() * FIRST.length)]!} ${
-    LAST[Math.floor(rnd() * LAST.length)]!
-  }`;
-}
-
-function pickParties(rnd: () => number, n: number) {
-  const pool = PARTIES.map((p) => p.id);
-  const out: string[] = [];
-  while (out.length < n && pool.length) {
-    out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]!);
-  }
-  return out;
-}
+export const PRESIDENTES: Candidate[] = PRESIDENTES_2026.map((c) =>
+  toCandidate("P", c),
+);
 
 export const GOVERNADORES: Record<string, Candidate[]> = {};
 export const SENADORES: Record<string, Candidate[]> = {};
 
 for (const { uf } of UFS) {
-  const rg = mulberry32(hash("gov" + uf));
-  GOVERNADORES[uf] = pickParties(rg, 4).map((party, i) => ({
-    id: `G-${uf}-${i}`,
-    name: makeName(rg),
-    party,
-    uf,
-  }));
-  const rs = mulberry32(hash("sen" + uf));
-  SENADORES[uf] = pickParties(rs, 5).map((party, i) => ({
-    id: `S-${uf}-${i}`,
-    name: makeName(rs),
-    party,
-    uf,
-  }));
+  GOVERNADORES[uf] = (GOVERNADORES_2026[uf] ?? []).map((c) =>
+    toCandidate(`G-${uf}`, c, uf),
+  );
+  SENADORES[uf] = (SENADORES_2026[uf] ?? []).map((c) =>
+    toCandidate(`S-${uf}`, c, uf),
+  );
 }
+
 
 export function candidatesFor(cargo: Cargo, uf: string | null): Candidate[] {
   if (cargo === "presidente") return PRESIDENTES;
