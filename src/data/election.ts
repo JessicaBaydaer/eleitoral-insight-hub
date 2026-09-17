@@ -5,8 +5,13 @@ import {
   GOVERNADORES_2026,
   SENADORES_2026,
   candidateLabel,
+  viceLabel,
   type RawCandidate,
+  type RawVice,
 } from "./electoralData";
+
+export { viceLabel };
+export type { RawVice };
 
 export { PARTY_COLORS };
 
@@ -30,6 +35,7 @@ export interface Candidate {
   numero?: string;
   party: string;
   uf?: string;
+  vice?: { nome: string; party: string };
 }
 
 export interface VoteRecord {
