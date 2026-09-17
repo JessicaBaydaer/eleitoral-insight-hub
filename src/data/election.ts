@@ -27,6 +27,7 @@ export interface Party {
 export interface Candidate {
   id: string;
   name: string;
+  numero?: string;
   party: string;
   uf?: string;
 }
