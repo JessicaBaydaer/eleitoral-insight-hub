@@ -1,4 +1,15 @@
 import rawGeo from "./br-states.json";
+import {
+  PARTY_COLORS,
+  PRESIDENTES_2026,
+  GOVERNADORES_2026,
+  SENADORES_2026,
+  candidateLabel,
+  type RawCandidate,
+} from "./electoralData";
+
+export { PARTY_COLORS };
+
 
 /* ------------------------------------------------------------------ */
 /* Tipos                                                               */
