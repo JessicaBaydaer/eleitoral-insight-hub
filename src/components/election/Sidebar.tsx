@@ -110,7 +110,7 @@ export function Sidebar() {
             className="flex flex-col items-center justify-center gap-0.5 text-zinc-600 transition-colors hover:text-zinc-900 cursor-pointer"
           >
             <Menu className="h-4 w-4" />
-            <span className="text-[10px] font-semibold tracking-wider uppercase">Menu</span>
+            <span className="text-[10px] font-semibold tracking-wider uppercase">Loja</span>
           </button>
 
           {menuOpen && (
@@ -230,6 +230,7 @@ export function Sidebar() {
                   {PRESIDENTES.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
+                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -248,6 +249,7 @@ export function Sidebar() {
                   {PRESIDENTES.filter((c) => c.id !== pres1).map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
+                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -266,6 +268,7 @@ export function Sidebar() {
                   {govList.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
+                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
