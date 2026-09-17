@@ -230,6 +230,7 @@ export function Sidebar() {
                   {PRESIDENTES.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
+                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -248,6 +249,7 @@ export function Sidebar() {
                   {PRESIDENTES.filter((c) => c.id !== pres1).map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
+                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -266,6 +268,7 @@ export function Sidebar() {
                   {govList.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
+                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
