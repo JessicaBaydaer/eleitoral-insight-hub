@@ -155,11 +155,12 @@ const toCandidate = (
   c: RawCandidate,
   uf?: string,
 ): Candidate => ({
-  id: `${prefix}-${c.numero}`,
+  id: `${prefix}-${c.numero}-${c.nome.split(" ")[0]!.toUpperCase()}`,
   name: candidateLabel(c),
   numero: c.numero,
   party: c.party,
   ...(uf ? { uf } : {}),
+  ...(c.vice ? { vice: c.vice } : {}),
 });
 
 export const PRESIDENTES: Candidate[] = PRESIDENTES_2026.map((c) =>
