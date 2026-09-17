@@ -37,11 +37,18 @@ export const PARTY_COLORS: Record<string, string> = {
   OUTROS: '#9CA3AF'
 };
 
+export interface RawVice {
+  nome: string;
+  party: string;
+}
+
 export interface RawCandidate {
   /** Número do candidato: 2 dígitos (presidente/governador), 3 dígitos (senador) */
   numero: string;
   nome: string;
   party: string;
+  /** Vice vinculado pela mesma coligação (SQ_COLIGACAO) — chapas majoritárias */
+  vice?: RawVice;
 }
 
 const byNumero = (a: RawCandidate, b: RawCandidate) =>
@@ -55,23 +62,29 @@ const sortAll = (map: Record<string, RawCandidate[]>) => {
 /** Rótulo padrão exibido nos selects: "{Número} - {Nome}" */
 export const candidateLabel = (c: RawCandidate) => `${c.numero} - ${c.nome}`;
 
+/** Sufixo discreto com a chapa: "(Vice: Nome - PARTIDO)" */
+export const viceLabel = (c: RawCandidate) =>
+  c.vice ? `(Vice: ${c.vice.nome} - ${c.vice.party})` : "";
+
 /* ------------------------------ Presidência ----------------------------- */
+/* Extraído de consulta_cand_2026_BR.csv (cargos PRESIDENTE / VICE-PRESIDENTE),
+   com titular e vice unidos pela chave SQ_COLIGACAO.                        */
 
 export const PRESIDENTES_2026: RawCandidate[] = [
-  { numero: '10', nome: 'Tarcísio de Freitas', party: 'REPUBLICANOS' },
-  { numero: '11', nome: 'Michelle Bolsonaro', party: 'PP' },
-  { numero: '12', nome: 'Ciro Gomes', party: 'PDT' },
-  { numero: '13', nome: 'Lula', party: 'PT' },
-  { numero: '14', nome: 'Renan Santos', party: 'MISSÃO' },
-  { numero: '15', nome: 'Simone Tebet', party: 'MDB' },
-  { numero: '18', nome: 'Marina Silva', party: 'REDE' },
-  { numero: '22', nome: 'Flávio Bolsonaro', party: 'PL' },
-  { numero: '30', nome: 'Marcel van Hattem', party: 'NOVO' },
-  { numero: '40', nome: 'João Campos', party: 'PSB' },
-  { numero: '44', nome: 'Ronaldo Caiado', party: 'UNIÃO' },
-  { numero: '45', nome: 'Eduardo Leite', party: 'PSDB' },
-  { numero: '50', nome: 'Guilherme Boulos', party: 'PSOL' },
-  { numero: '55', nome: 'Ratinho Junior', party: 'PSD' },
+  { numero: "13", nome: "Luiz Inácio Lula da Silva", party: "PT", vice: { nome: "Geraldo Alckmin", party: "PSB" } },
+  { numero: "14", nome: "Renan Antonio Ferreira dos Santos", party: "MISSÃO", vice: { nome: "Coronel Medina", party: "MISSÃO" } },
+  { numero: "16", nome: "Hertz da Conceicao Dias", party: "PSTU", vice: { nome: "Vanessa Portugal", party: "PSTU" } },
+  { numero: "21", nome: "Edmilson Silva Costa", party: "PCB", vice: { nome: "Cleusa Santos", party: "PCB" } },
+  { numero: "22", nome: "Flavio Nantes Bolsonaro", party: "PL", vice: { nome: "Alfredo Gaspar", party: "PL" } },
+  { numero: "27", nome: "Clariana Zacarkim Barao", party: "DC", vice: { nome: "Fabiana Torquato", party: "DC" } },
+  { numero: "28", nome: "Leonardo Alves de Araujo", party: "PRTB", vice: { nome: "Silvia", party: "PRTB" } },
+  { numero: "28", nome: "Pablo Henrique Costa Marcal", party: "PRTB", vice: { nome: "Leonardo Avalanche", party: "PRTB" } },
+  { numero: "29", nome: "Rui Costa Pimenta", party: "PCO", vice: { nome: "Antônio Carlos", party: "PCO" } },
+  { numero: "30", nome: "Romeu Zema Neto", party: "NOVO", vice: { nome: "Eduardo Girão", party: "NOVO" } },
+  { numero: "35", nome: "Wilson Grassi Junior", party: "DEMOCRATA", vice: { nome: "Suêd Haidar", party: "DEMOCRATA" } },
+  { numero: "55", nome: "Ronaldo Ramos Caiado", party: "PSD", vice: { nome: "Gilberto Kassab", party: "PSD" } },
+  { numero: "70", nome: "Augusto Jorge Cury", party: "AVANTE", vice: { nome: "Júlio Delgado", party: "AVANTE" } },
+  { numero: "80", nome: "Samara Martins da Silva Feitosa", party: "UP", vice: { nome: "Raquel Brício", party: "UP" } },
 ].sort(byNumero);
 
 /* ------------------------------ Governadores ---------------------------- */

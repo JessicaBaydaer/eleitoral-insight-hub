@@ -110,7 +110,7 @@ export function Sidebar() {
             className="flex flex-col items-center justify-center gap-0.5 text-zinc-600 transition-colors hover:text-zinc-900 cursor-pointer"
           >
             <Menu className="h-4 w-4" />
-            <span className="text-[10px] font-semibold tracking-wider uppercase">Menu</span>
+            <span className="text-[10px] font-semibold tracking-wider uppercase">Loja</span>
           </button>
 
           {menuOpen && (
