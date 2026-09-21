@@ -33,7 +33,7 @@ export const PARTY_COLORS: Record<string, string> = {
   UP: '#C52D3D',
   UNIÃO: '#173F70',
   PRD: '#52718C',
-  MISSÃO: '#F2C300',
+  MISSÃO: '#FFD700',
   OUTROS: '#9CA3AF'
 };
 
@@ -62,29 +62,33 @@ const sortAll = (map: Record<string, RawCandidate[]>) => {
 /** Rótulo padrão exibido nos selects: "{Número} - {Nome}" */
 export const candidateLabel = (c: RawCandidate) => `${c.numero} - ${c.nome}`;
 
-/** Sufixo discreto com a chapa: "(Vice: Nome - PARTIDO)" */
+/** Sufixo discreto com a chapa: "(Vice: Nome · PARTIDO)" */
 export const viceLabel = (c: RawCandidate) =>
-  c.vice ? `(Vice: ${c.vice.nome} - ${c.vice.party})` : "";
+  c.vice ? `(Vice: ${c.vice.nome} · ${c.vice.party})` : "";
+
+/** Identificador e rótulo do voto branco/nulo — sempre a primeira opção */
+export const BRANCO_NULO_ID = "__bn__";
+export const BRANCO_NULO_LABEL = "Voto Branco / Nulo";
 
 /* ------------------------------ Presidência ----------------------------- */
 /* Extraído de consulta_cand_2026_BR.csv (cargos PRESIDENTE / VICE-PRESIDENTE),
    com titular e vice unidos pela chave SQ_COLIGACAO.                        */
 
 export const PRESIDENTES_2026: RawCandidate[] = [
-  { numero: "13", nome: "Luiz Inácio Lula da Silva", party: "PT", vice: { nome: "Geraldo Alckmin", party: "PSB" } },
-  { numero: "14", nome: "Renan Antonio Ferreira dos Santos", party: "MISSÃO", vice: { nome: "Coronel Medina", party: "MISSÃO" } },
-  { numero: "16", nome: "Hertz da Conceicao Dias", party: "PSTU", vice: { nome: "Vanessa Portugal", party: "PSTU" } },
-  { numero: "21", nome: "Edmilson Silva Costa", party: "PCB", vice: { nome: "Cleusa Santos", party: "PCB" } },
-  { numero: "22", nome: "Flavio Nantes Bolsonaro", party: "PL", vice: { nome: "Alfredo Gaspar", party: "PL" } },
-  { numero: "27", nome: "Clariana Zacarkim Barao", party: "DC", vice: { nome: "Fabiana Torquato", party: "DC" } },
-  { numero: "28", nome: "Leonardo Alves de Araujo", party: "PRTB", vice: { nome: "Silvia", party: "PRTB" } },
-  { numero: "28", nome: "Pablo Henrique Costa Marcal", party: "PRTB", vice: { nome: "Leonardo Avalanche", party: "PRTB" } },
-  { numero: "29", nome: "Rui Costa Pimenta", party: "PCO", vice: { nome: "Antônio Carlos", party: "PCO" } },
-  { numero: "30", nome: "Romeu Zema Neto", party: "NOVO", vice: { nome: "Eduardo Girão", party: "NOVO" } },
-  { numero: "35", nome: "Wilson Grassi Junior", party: "DEMOCRATA", vice: { nome: "Suêd Haidar", party: "DEMOCRATA" } },
-  { numero: "55", nome: "Ronaldo Ramos Caiado", party: "PSD", vice: { nome: "Gilberto Kassab", party: "PSD" } },
-  { numero: "70", nome: "Augusto Jorge Cury", party: "AVANTE", vice: { nome: "Júlio Delgado", party: "AVANTE" } },
-  { numero: "80", nome: "Samara Martins da Silva Feitosa", party: "UP", vice: { nome: "Raquel Brício", party: "UP" } },
+  { numero: "13", nome: "LULA", party: "PT", vice: { nome: "GERALDO ALCKMIN", party: "PSB" } },
+  { numero: "14", nome: "RENAN SANTOS", party: "MISSÃO", vice: { nome: "CORONEL MEDINA", party: "MISSÃO" } },
+  { numero: "16", nome: "HERTZ DIAS", party: "PSTU", vice: { nome: "VANESSA PORTUGAL", party: "PSTU" } },
+  { numero: "21", nome: "EDMILSON COSTA", party: "PCB", vice: { nome: "CLEUSA SANTOS", party: "PCB" } },
+  { numero: "22", nome: "FLAVIO BOLSONARO", party: "PL", vice: { nome: "ALFREDO GASPAR", party: "PL" } },
+  { numero: "27", nome: "CLARIANA BARAO", party: "DC", vice: { nome: "FABIANA TORQUATO", party: "DC" } },
+  { numero: "28", nome: "LEONARDO AVALANCHE", party: "PRTB", vice: { nome: "SILVIA", party: "PRTB" } },
+  { numero: "28", nome: "PABLO MARÇAL", party: "PRTB", vice: { nome: "LEONARDO AVALANCHE", party: "PRTB" } },
+  { numero: "29", nome: "RUI COSTA PIMENTA", party: "PCO", vice: { nome: "ANTÔNIO CARLOS", party: "PCO" } },
+  { numero: "30", nome: "ZEMA", party: "NOVO", vice: { nome: "EDUARDO GIRÃO", party: "NOVO" } },
+  { numero: "35", nome: "VETERINÁRIO WILSON GRASSI", party: "DEMOCRATA", vice: { nome: "SUÊD HAIDAR", party: "DEMOCRATA" } },
+  { numero: "55", nome: "RONALDO CAIADO", party: "PSD", vice: { nome: "GILBERTO KASSAB", party: "PSD" } },
+  { numero: "70", nome: "ESCRITOR AUGUSTO CURY", party: "AVANTE", vice: { nome: "JÚLIO DELGADO", party: "AVANTE" } },
+  { numero: "80", nome: "SAMARA", party: "UP", vice: { nome: "RAQUEL BRÍCIO", party: "UP" } },
 ].sort(byNumero);
 
 /* ------------------------------ Governadores ---------------------------- */
