@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BarChart3, Check, Copy, Menu, ShieldCheck } from "lucide-react";
 import {
+  BRANCO_NULO,
   GOVERNADORES,
   PRESIDENTES,
   SENADORES,
@@ -227,10 +228,11 @@ export function Sidebar() {
                   className={field}
                 >
                   <option value="">Selecione</option>
+                  <option value={BRANCO_NULO}>Voto Branco / Nulo</option>
                   {PRESIDENTES.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
-                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
+                      {c.vice ? ` (Vice: ${c.vice.nome} · ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -245,11 +247,12 @@ export function Sidebar() {
                   className={field}
                 >
                   <option value="">Selecione</option>
+                  <option value={BRANCO_NULO}>Voto Branco / Nulo</option>
                   <option value="nenhuma">Não tenho 2ª opção</option>
                   {PRESIDENTES.filter((c) => c.id !== pres1).map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
-                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
+                      {c.vice ? ` (Vice: ${c.vice.nome} · ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -265,10 +268,11 @@ export function Sidebar() {
                   className={field}
                 >
                   <option value="">{uf ? "Selecione" : "Escolha a UF primeiro"}</option>
+                  <option value={BRANCO_NULO}>Voto Branco / Nulo</option>
                   {govList.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
-                      {c.vice ? ` (Vice: ${c.vice.nome} - ${c.vice.party})` : ""}
+                      {c.vice ? ` (Vice: ${c.vice.nome} · ${c.vice.party})` : ""}
                     </option>
                   ))}
                 </select>
@@ -287,6 +291,7 @@ export function Sidebar() {
                   className={field}
                 >
                   <option value="">{uf ? "Selecione" : "Escolha a UF primeiro"}</option>
+                  <option value={BRANCO_NULO}>Voto Branco / Nulo</option>
                   {senList.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} · {c.party}
@@ -305,6 +310,7 @@ export function Sidebar() {
                   className={field}
                 >
                   <option value="">{uf ? "Selecione" : "Escolha a UF primeiro"}</option>
+                  <option value={BRANCO_NULO}>Voto Branco / Nulo</option>
                   {senList.map((c) => (
                     <option key={c.id} value={c.id} disabled={c.id === sen1}>
                       {c.name} · {c.party}
