@@ -8,6 +8,7 @@ import {
   UFS,
   type Sexo,
 } from "@/data/election";
+import { CityCombobox } from "./CityCombobox";
 
 const PIX_KEY = "pesquisa@urnaviva.com.br";
 
@@ -181,6 +182,7 @@ export function Sidebar() {
                   value={uf}
                   onChange={(e) => {
                     setUf(e.target.value);
+                    setCidade("");
                     setGov("");
                     setSen1("");
                     setSen2("");
@@ -195,16 +197,10 @@ export function Sidebar() {
                   ))}
                 </select>
               </label>
-              <label className="block">
+              <div className="block">
                 <Label>Cidade</Label>
-                <input
-                  required
-                  value={cidade}
-                  onChange={(e) => setCidade(e.target.value)}
-                  placeholder="Sua cidade"
-                  className={field}
-                />
-              </label>
+                <CityCombobox uf={uf} value={cidade} onChange={setCidade} className={field} />
+              </div>
             </div>
 
             <label className="block">
