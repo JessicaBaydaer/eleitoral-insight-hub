@@ -192,7 +192,7 @@ export function Sidebar() {
                   <option value="">UF</option>
                   {UFS.map((u) => (
                     <option key={u.uf} value={u.uf}>
-                      {u.uf}
+                      {u.uf} - {u.name}
                     </option>
                   ))}
                 </select>
