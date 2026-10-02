@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { BarChart3, Check, Copy, Menu, ShieldCheck } from "lucide-react";
+import { useMemo, useState } from "react";
+import { BarChart3, Book, Check, Copy, ShieldCheck } from "lucide-react";
 import {
   BRANCO_NULO,
   GOVERNADORES,
@@ -12,14 +12,7 @@ import { CityCombobox } from "./CityCombobox";
 
 const PIX_KEY = "pesquisa@urnaviva.com.br";
 
-const CATEGORIES = [
-  "Moda & Estilo",
-  "Acessórios",
-  "Livros",
-  "E-books",
-  "Cursos",
-  "Bandeiras",
-];
+const EBOOK_URL = "https://chk.eduzz.com/G96RRQ5PW1";
 
 const field =
   "mt-1 w-full rounded-md border border-zinc-200 bg-white px-2.5 py-2 text-[13px] text-zinc-900 outline-none transition-colors focus:border-zinc-400 disabled:bg-zinc-50";
@@ -40,8 +33,6 @@ function ageFrom(birth: string) {
 export function Sidebar() {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   const [birth, setBirth] = useState("");
   const [sexo, setSexo] = useState<Sexo | "">("");
@@ -56,18 +47,6 @@ export function Sidebar() {
 
   const govList = useMemo(() => (uf ? (GOVERNADORES[uf] ?? []) : []), [uf]);
   const senList = useMemo(() => (uf ? (SENADORES[uf] ?? []) : []), [uf]);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
-    }
-    if (menuOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [menuOpen]);
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -102,35 +81,16 @@ export function Sidebar() {
           </div>
         </div>
 
-        <div ref={menuRef} className="relative">
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-expanded={menuOpen}
-            aria-haspopup="true"
-            aria-label="Links parceiros"
-            className="flex flex-col items-center justify-center gap-0.5 text-zinc-600 transition-colors hover:text-zinc-900 cursor-pointer"
-          >
-            <Menu className="h-4 w-4" />
-            <span className="text-[10px] font-semibold tracking-wider uppercase">Loja</span>
-          </button>
-
-          {menuOpen && (
-            <div className="absolute right-0 top-full z-50 mt-1.5 w-44 rounded-md border border-zinc-200 bg-white py-1 shadow-sm">
-              {CATEGORIES.map((label) => (
-                <a
-                  key={label}
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block px-3 py-2 text-[13px] text-zinc-700 transition-colors hover:bg-zinc-50"
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+        <a
+          href={EBOOK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="E-book"
+          className="flex flex-col items-center justify-center gap-0.5 text-zinc-600 transition-colors hover:text-zinc-900 cursor-pointer"
+        >
+          <Book className="h-4 w-4" />
+          <span className="text-[10px] font-semibold tracking-wider uppercase">E-book</span>
+        </a>
       </header>
 
       <div className="border-t border-zinc-200 pt-6">
